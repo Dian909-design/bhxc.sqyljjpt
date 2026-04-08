@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>紧急急救 | 碧湖新城·社区紧急医疗服务平台</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 紧急急救页面特有样式 */
+        .emergency-container {
+            min-height: 100vh;
+        }
+        
+        /* 顶部状态栏 */
+        .status-bar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 10px 0;
+        }
+        
+        .status-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .location-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .location-info .location {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .location-info .fix-location {
+            color: #f59e0b;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .timer {
+            background-color: #fef2f2;
+            color: #ef4444;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        /* 紧急提示栏 */
+        .emergency-alert {
+            background-color: #ef4444;
+            color: #ffffff;
+            padding: 15px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .emergency-alert-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .emergency-alert button {
+            background-color: #ffffff;
+            color: #ef4444;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        /* 一键呼救模块 */
+        .emergency-call-section {
+            background-color: #f5f5f5;
+            padding: 40px 0;
+        }
+        
+        .emergency-call-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 40px;
+            text-align: center;
+            border-top: 4px solid #ef4444;
+        }
+        
+        .emergency-call-button {
+            background-color: #ef4444;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 20px 40px;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+        }
+        
+        .emergency-call-button:hover {
+            background-color: #dc2626;
+            transform: scale(1.05);
+        }
+        
+        .call-options {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .call-option {
+            flex: 1;
+            padding: 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .call-option:hover {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+        }
+        
+        /* 等待救护车期间 */
+        .waiting-section {
+            padding: 40px 0;
+        }
+        
+        .waiting-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .waiting-card h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .video-guide-btn {
+            background-color: #61BFAD;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            padding: 15px 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+        
+        .video-guide-btn:hover {
+            background-color: #4da89a;
+        }
+        
+        .ambulance-info {
+            background-color: #f0f9ff;
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        /* 最近的急救资源 */
+        .resources-section {
+            padding: 40px 0;
+            background-color: #f5f5f5;
+        }
+        
+        .resource-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .resource-card h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .aed-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .aed-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+        }
+        
+        .aed-info {
+            flex: 1;
+        }
+        
+        .aed-status {
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .aed-status.available {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        
+        .aed-status.maintenance {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        
+        .aed-status.occupied {
+            background-color: #fee2e2;
+            color: #b91c1c;
+        }
+        
+        .aed-navigate {
+            background-color: #61BFAD;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 16px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .contact-info {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        /* 紧急联系人 */
+        .contacts-section {
+            padding: 40px 0;
+        }
+        
+        .contact-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .contact-card h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .contacts-list {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .contact-item {
+            flex: 1;
+            text-align: center;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+        
+        .contact-item h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .contact-item p {
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+        
+        .call-contact-btn {
+            background-color: #61BFAD;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 16px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        /* 极简急救步骤 */
+        .first-aid-section {
+            padding: 40px 0;
+            background-color: #f5f5f5;
+        }
+        
+        .first-aid-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        
+        .first-aid-card h3 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .first-aid-steps {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+        }
+        
+        .step-card {
+            flex: 0 0 250px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background-color: #f8fafc;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #61BFAD;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .step-card h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .step-card p {
+            color: #64748b;
+            font-size: 14px;
+        }
+        
+        /* 底部辅助功能 */
+        .bottom-section {
+            padding: 40px 0;
+        }
+        
+        .bottom-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .bottom-card h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .bottom-card p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+        
+        .bottom-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .bottom-btn {
+            background-color: #f8fafc;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            padding: 10px 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .bottom-btn:hover {
+            border-color: #61BFAD;
+            color: #61BFAD;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .call-options {
+                flex-direction: column;
+            }
+            
+            .contacts-list {
+                flex-direction: column;
+            }
+            
+            .emergency-call-button {
+                font-size: 20px;
+                padding: 15px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="top-nav">
+        <div class="container">
+            <div class="logo">
+                <span>碧湖新城·社区紧急医疗服务平台</span>
+            </div>
+            <div class="top-nav-right">
+                <a href="#">简体</a>
+                <span>|</span>
+                <a href="#">繁体</a>
+                <span>|</span>
+                <a href="#">English</a>
+                <span>|</span>
+                <a href="#">网站地图</a>
+                <span>|</span>
+                <a href="#">无障碍阅读</a>
+                <span>|</span>
+                <a href="#">进入老年模式</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 二级导航栏 -->
+    <nav class="secondary-nav">
+        <div class="container">
+            <div class="location">
+                <span>碧湖新城·南区</span>
+                <button class="location-btn">切换</button>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="emergency.html" class="active">紧急急救</a>
+                <a href="medical.html">医疗服务</a>
+                <a href="knowledge.html">急救知识</a>
+                <a href="report.html">紧急上报</a>
+                <a href="personal.html">个人中心</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 顶部状态栏 -->
+    <div class="status-bar">
+        <div class="container">
+            <div class="status-left">
+                <div class="location-info">
+                    <span class="location">当前定位：碧湖新城 南区 12幢</span>
+                    <span class="fix-location">⚠️ 定位不准确，点击手动修正位置</span>
+                </div>
+                <div class="timer">
+                    黄金救援计时：00:00
+                </div>
+            </div>
+            <div class="status-right">
+                <a href="login.html" class="login">登录</a>
+                <span>|</span>
+                <a href="login.html" class="register">注册</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 紧急提示栏 -->
+    <div class="emergency-alert">
+        <div class="container">
+            <div class="emergency-alert-content">
+                <span>⚠️ 紧急情况请直接拨打120 或使用下方一键呼救</span>
+                <button>快速拨打120</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主要内容 -->
+    <main class="emergency-container">
+        <!-- 一键呼救模块 -->
+        <section class="emergency-call-section">
+            <div class="container">
+                <div class="emergency-call-card">
+                    <h2>紧急呼救</h2>
+                    <button class="emergency-call-button">一键呼叫急救</button>
+                    <div class="call-options">
+                        <div class="call-option">
+                            <h3>为自己呼救</h3>
+                            <p>点击后自动拨打120并发送您的位置信息</p>
+                        </div>
+                        <div class="call-option">
+                            <h3>为他人呼救</h3>
+                            <p>填写患者症状并上传现场照片</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 等待救护车期间 -->
+        <section class="waiting-section">
+            <div class="container">
+                <div class="waiting-card">
+                    <h3>等待救护车期间</h3>
+                    <button class="video-guide-btn">视频连线医生指导施救</button>
+                    <div class="ambulance-info">
+                        <p>🚑 救护车预计 5 分钟到达</p>
+                        <p>保安已收到通知，正在为您开门并指引路线</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 最近的急救资源 -->
+        <section class="resources-section">
+            <div class="container">
+                <div class="resource-card">
+                    <h3>最近的急救资源</h3>
+                    <div class="aed-list">
+                        <div class="aed-item">
+                            <div class="aed-info">
+                                <span>碧湖新城会所一层 AED</span>
+                                <span class="aed-status available">可用</span>
+                                <span>距离120米</span>
+                            </div>
+                            <button class="aed-navigate">去取AED</button>
+                        </div>
+                        <div class="aed-item">
+                            <div class="aed-info">
+                                <span>碧湖新城南门岗亭 AED</span>
+                                <span class="aed-status available">可用</span>
+                                <span>距离250米</span>
+                            </div>
+                            <button class="aed-navigate">去取AED</button>
+                        </div>
+                        <div class="aed-item">
+                            <div class="aed-info">
+                                <span>碧湖新城北区活动中心 AED</span>
+                                <span class="aed-status maintenance">维护中</span>
+                                <span>距离400米</span>
+                            </div>
+                            <button class="aed-navigate" disabled>去取AED</button>
+                        </div>
+                    </div>
+                    <div class="contact-info">
+                        <h4>紧急联络</h4>
+                        <p>碧湖物业 24小时电话：0578-12345678</p>
+                        <p>当前在线急救志愿者：2人（距您最近：3幢 王先生，持急救证）</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 紧急联系人 -->
+        <section class="contacts-section">
+            <div class="container">
+                <div class="contact-card">
+                    <h3>紧急联系人</h3>
+                    <div class="contacts-list">
+                        <div class="contact-item">
+                            <h4>爸爸</h4>
+                            <p>13812345678</p>
+                            <button class="call-contact-btn">拨打电话</button>
+                        </div>
+                        <div class="contact-item">
+                            <h4>妈妈</h4>
+                            <p>13887654321</p>
+                            <button class="call-contact-btn">拨打电话</button>
+                        </div>
+                        <div class="contact-item">
+                            <h4>妻子</h4>
+                            <p>13912345678</p>
+                            <button class="call-contact-btn">拨打电话</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 极简急救步骤 -->
+        <section class="first-aid-section">
+            <div class="container">
+                <div class="first-aid-card">
+                    <h3>极简急救步骤</h3>
+                    <div class="first-aid-steps">
+                        <div class="step-card">
+                            <div class="step-number">1</div>
+                            <h4>判断意识</h4>
+                            <p>轻拍双肩，大声呼唤，观察是否有反应</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <h4>呼叫帮助</h4>
+                            <p>指定人拨打120，取AED，明确告知位置</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">3</div>
+                            <h4>胸外按压</h4>
+                            <p>位置：两乳头连线中点，深度5-6厘米，频率100-120次/分</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">4</div>
+                            <h4>使用AED</h4>
+                            <p>听指令，贴电极片，电击前确保无人接触</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 底部辅助功能 -->
+        <section class="bottom-section">
+            <div class="container">
+                <div class="bottom-card">
+                    <h3>辅助功能</h3>
+                    <p>建议家中常备急救包：创可贴、碘伏、绷带、无菌纱布、医用胶带、手电筒、急救毯</p>
+                    <div class="bottom-buttons">
+                        <button class="bottom-btn">查看完整急救指南</button>
+                        <button class="bottom-btn">收藏清单</button>
+                        <button class="bottom-btn">分享求助信息</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 底部版权区 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>版权信息：© 2026 碧湖新城·社区紧急医疗服务平台</p>
+                    <p>ICP备案号：京ICP备12345678号</p>
+                    <p>联系电话：400-123-4567</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">隐私政策</a>
+                    <a href="#">常见问题</a>
+                    <a href="#">联系我们</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 全局悬浮按钮 -->
+    <div class="floating-buttons">
+        <button class="main-button">
+            <span>紧急求助</span>
+        </button>
+        <div class="button-menu">
+            <button class="menu-button emergency">一键呼救</button>
+            <button class="menu-button report">快速上报</button>
+            <button class="menu-button navigate">附近急救站导航</button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // 黄金救援计时器
+        let seconds = 0;
+        let minutes = 0;
+        const timerElement = document.querySelector('.timer');
+        
+        function updateTimer() {
+            seconds++;
+            if (seconds >= 60) {
+                seconds = 0;
+                minutes++;
+            }
+            const formattedTime = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            timerElement.textContent = `黄金救援计时：${formattedTime}`;
+        }
+        
+        setInterval(updateTimer, 1000);
+        
+        // 一键呼救按钮
+        const emergencyCallButton = document.querySelector('.emergency-call-button');
+        emergencyCallButton.addEventListener('click', function() {
+            alert('正在连接120...\n已发送您的位置信息');
+        });
+        
+        // 为自己呼救
+        document.querySelectorAll('.call-option')[0].addEventListener('click', function() {
+            alert('正在为您呼叫急救...\n已发送您的位置信息');
+        });
+        
+        // 为他人呼救
+        document.querySelectorAll('.call-option')[1].addEventListener('click', function() {
+            // 弹出快速表单
+            const symptoms = prompt('请选择患者症状（可多选，用逗号分隔）：\n昏迷、流血、胸痛、呼吸困难、其他');
+            if (symptoms) {
+                alert('正在为他人呼叫急救...\n已发送患者症状和位置信息');
+            }
+        });
+        
+        // 视频连线医生
+        document.querySelector('.video-guide-btn').addEventListener('click', function() {
+            alert('正在连接社区驻点医生...');
+        });
+        
+        // 快速拨打120
+        document.querySelector('.emergency-alert button').addEventListener('click', function() {
+            alert('正在拨打120...');
+        });
+        
+        // 去取AED
+        document.querySelectorAll('.aed-navigate').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (!this.disabled) {
+                    alert('正在打开地图导航...');
+                }
+            });
+        });
+        
+        // 拨打电话
+        document.querySelectorAll('.call-contact-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const phone = this.parentElement.querySelector('p').textContent;
+                alert(`正在拨打 ${phone}...`);
+            });
+        });
+        
+        // 底部辅助功能按钮
+        document.querySelectorAll('.bottom-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (this.textContent === '查看完整急救指南') {
+                    window.location.href = 'knowledge.html';
+                } else if (this.textContent === '收藏清单') {
+                    alert('清单已收藏到个人中心');
+                } else if (this.textContent === '分享求助信息') {
+                    alert('求助信息已生成，可分享给亲友');
+                }
+            });
+        });
+        
+        // 修正位置
+        document.querySelector('.fix-location').addEventListener('click', function() {
+            const newLocation = prompt('请输入您的准确位置：');
+            if (newLocation) {
+                document.querySelector('.location').textContent = `当前定位：${newLocation}`;
+                this.textContent = '定位已更新';
+                setTimeout(() => {
+                    this.textContent = '⚠️ 定位不准确，点击手动修正位置';
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>急救知识 | 碧湖新城·社区紧急医疗服务平台</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .knowledge-container {
+            min-height: 100vh;
+        }
+        
+        .knowledge-layout {
+            display: flex;
+            gap: 30px;
+            padding: 30px 0;
+        }
+        
+        .category-sidebar {
+            flex: 0 0 250px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 20px;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .category-toggle {
+            display: none;
+            width: 100%;
+            padding: 10px;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+        
+        .category-title {
+            color: #2c3e50;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #61BFAD;
+        }
+        
+        .category-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .category-item {
+            margin-bottom: 5px;
+        }
+        
+        .category-link {
+            display: block;
+            padding: 12px 15px;
+            color: #64748b;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .category-link:hover {
+            background-color: #f8fafc;
+            color: #61BFAD;
+        }
+        
+        .category-link.active {
+            background-color: #61BFAD;
+            color: #ffffff;
+        }
+        
+        .category-link .count {
+            float: right;
+            background-color: #e2e8f0;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+        
+        .category-link.active .count {
+            background-color: rgba(255,255,255,0.3);
+        }
+        
+        .sub-category {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: none;
+        }
+        
+        .category-item.open .sub-category {
+            display: block;
+        }
+        
+        .sub-category li {
+            padding-left: 30px;
+        }
+        
+        .sub-category a {
+            display: block;
+            padding: 8px 15px;
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 14px;
+            border-radius: 4px;
+        }
+        
+        .sub-category a:hover {
+            color: #61BFAD;
+            background-color: #f8fafc;
+        }
+        
+        .knowledge-content {
+            flex: 1;
+        }
+        
+        .search-section {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .search-container {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #61BFAD;
+        }
+        
+        .search-btn {
+            padding: 12px 30px;
+            background-color: #61BFAD;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .search-btn:hover {
+            background-color: #4da89a;
+        }
+        
+        .search-suggestions {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .suggestion-tag {
+            padding: 5px 12px;
+            background-color: #f8fafc;
+            color: #64748b;
+            border-radius: 15px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .suggestion-tag:hover {
+            background-color: #61BFAD;
+            color: #ffffff;
+        }
+        
+        .recommendations-section {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .recommendations-title {
+            color: #2c3e50;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .recommendations-grid {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+        
+        .recommendation-card {
+            flex: 0 0 300px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .recommendation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .recommendation-cover {
+            height: 150px;
+            background-color: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .recommendation-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .recommendation-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 5px 10px;
+            background-color: #ef4444;
+            color: #ffffff;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        
+        .recommendation-badge.seasonal {
+            background-color: #f59e0b;
+        }
+        
+        .recommendation-content {
+            padding: 15px;
+        }
+        
+        .recommendation-content h4 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .recommendation-content p {
+            color: #64748b;
+            font-size: 14px;
+        }
+        
+        .knowledge-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .knowledge-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .knowledge-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .knowledge-card-cover {
+            height: 150px;
+            background-color: #f8fafc;
+            position: relative;
+        }
+        
+        .knowledge-card-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .knowledge-card-type {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 3px 8px;
+            background-color: #61BFAD;
+            color: #ffffff;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        
+        .knowledge-card-type.video {
+            background-color: #ef4444;
+        }
+        
+        .knowledge-card-favorite {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.9);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        
+        .knowledge-card-favorite.active {
+            color: #ef4444;
+        }
+        
+        .knowledge-card-content {
+            padding: 15px;
+        }
+        
+        .knowledge-card-content h3 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+        
+        .knowledge-card-content p {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .knowledge-card-tags {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            padding: 2px 8px;
+            background-color: #f8fafc;
+            color: #64748b;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        
+        .tag.test {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        
+        @media (max-width: 992px) {
+            .knowledge-layout {
+                flex-direction: column;
+            }
+            
+            .category-sidebar {
+                flex: none;
+                position: static;
+            }
+            
+            .category-toggle {
+                display: block;
+            }
+            
+            .category-list {
+                display: none;
+            }
+            
+            .category-sidebar.open .category-list {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .knowledge-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-overlay.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h2 {
+            color: #2c3e50;
+        }
+        
+        .modal-close {
+            width: 30px;
+            height: 30px;
+            border: none;
+            background-color: #f8fafc;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        
+        .detail-content {
+            margin-bottom: 20px;
+        }
+        
+        .detail-content h3 {
+            color: #2c3e50;
+            margin: 20px 0 10px;
+        }
+        
+        .detail-content p {
+            color: #64748b;
+            line-height: 1.8;
+        }
+        
+        .detail-step {
+            background-color: #f8fafc;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            border-left: 3px solid #61BFAD;
+        }
+        
+        .detail-step strong {
+            color: #61BFAD;
+        }
+        
+        .video-container {
+            background-color: #000;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+        
+        .test-section {
+            background-color: #fef3c7;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .test-question {
+            margin-bottom: 20px;
+        }
+        
+        .test-question h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .test-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .test-option {
+            padding: 10px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .test-option:hover {
+            background-color: #f8fafc;
+        }
+        
+        .test-option.selected {
+            background-color: #61BFAD;
+            color: #ffffff;
+            border-color: #61BFAD;
+        }
+        
+        .badge-modal {
+            text-align: center;
+        }
+        
+        .badge-modal .badge-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #61BFAD, #4da89a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            font-size: 48px;
+            color: #ffffff;
+        }
+        
+        .badge-modal h2 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .badge-modal p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+        
+        .badge-btn {
+            padding: 12px 30px;
+            background-color: #61BFAD;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .badge-btn:hover {
+            background-color: #4da89a;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="top-nav">
+        <div class="container">
+            <div class="logo">
+                <span>碧湖新城·社区紧急医疗服务平台</span>
+            </div>
+            <div class="top-nav-right">
+                <a href="#">简体</a>
+                <span>|</span>
+                <a href="#">繁体</a>
+                <span>|</span>
+                <a href="#">English</a>
+                <span>|</span>
+                <a href="#">网站地图</a>
+                <span>|</span>
+                <a href="#">无障碍阅读</a>
+                <span>|</span>
+                <a href="#">进入老年模式</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 二级导航栏 -->
+    <nav class="secondary-nav">
+        <div class="container">
+            <div class="location">
+                <span>碧湖新城·南区</span>
+                <button class="location-btn">切换</button>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="emergency.html">紧急急救</a>
+                <a href="medical.html">医疗服务</a>
+                <a href="knowledge.html" class="active">急救知识</a>
+                <a href="report.html">紧急上报</a>
+                <a href="personal.html">个人中心</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 顶部状态栏 -->
+    <div class="status-bar">
+        <div class="container">
+            <div class="status-left">
+                <div class="weather">
+                    <span>今日天气：晴 25°C</span>
+                    <span>空气质量：优</span>
+                </div>
+            </div>
+            <div class="status-right">
+                <a href="login.html" class="login">登录</a>
+                <span>|</span>
+                <a href="login.html" class="register">注册</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全局搜索栏 -->
+    <div class="search-bar">
+        <div class="container">
+            <input type="text" placeholder="搜索急救站、急救知识、医疗服务..." class="search-input">
+            <button class="search-btn">搜索</button>
+        </div>
+    </div>
+
+    <!-- 主要内容 -->
+    <main class="main-content">
+        <div class="container">
+            <div class="knowledge-container">
+                <div class="knowledge-layout">
+                    <!-- 左侧分类导航 -->
+                    <aside class="category-sidebar" id="categorySidebar">
+                        <button class="category-toggle">☰ 知识分类</button>
+                        <h3 class="category-title">知识分类</h3>
+                        <ul class="category-list">
+                            <li class="category-item open">
+                                <a href="#" class="category-link active" data-category="cpr">
+                                    心肺复苏 CPR
+                                    <span class="count">5</span>
+                                </a>
+                                <ul class="sub-category">
+                                    <li><a href="#">成人 CPR</a></li>
+                                    <li><a href="#">婴儿 CPR</a></li>
+                                    <li><a href="#">AED 使用</a></li>
+                                </ul>
+                            </li>
+                            <li class="category-item">
+                                <a href="#" class="category-link" data-category="heimlich">
+                                    海姆立克急救法
+                                    <span class="count">4</span>
+                                </a>
+                                <ul class="sub-category">
+                                    <li><a href="#">成人急救</a></li>
+                                    <li><a href="#">婴儿急救</a></li>
+                                </ul>
+                            </li>
+                            <li class="category-item">
+                                <a href="#" class="category-link" data-category="accident">
+                                    常见意外
+                                    <span class="count">6</span>
+                                </a>
+                                <ul class="sub-category">
+                                    <li><a href="#">跌倒损伤</a></li>
+                                    <li><a href="#">骨折处理</a></li>
+                                    <li><a href="#">烧烫伤</a></li>
+                                    <li><a href="#">溺水救援</a></li>
+                                    <li><a href="#">中暑急救</a></li>
+                                </ul>
+                            </li>
+                            <li class="category-item">
+                                <a href="#" class="category-link" data-category="disease">
+                                    突发疾病
+                                    <span class="count">4</span>
+                                </a>
+                                <ul class="sub-category">
+                                    <li><a href="#">心梗识别</a></li>
+                                    <li><a href="#">脑卒中 FAST</a></li>
+                                    <li><a href="#">糖尿病急症</a></li>
+                                </ul>
+                            </li>
+                            <li class="category-item">
+                                <a href="#" class="category-link" data-category="disaster">
+                                    灾害逃生
+                                    <span class="count">5</span>
+                                </a>
+                                <ul class="sub-category">
+                                    <li><a href="#">火灾逃生</a></li>
+                                    <li><a href="#">地震避险</a></li>
+                                    <li><a href="#">一氧化碳中毒</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </aside>
+                    
+                    <!-- 右侧内容区域 -->
+                    <div class="knowledge-content">
+                        <!-- 搜索区域 -->
+                        <div class="search-section">
+                            <input type="text" class="search-input" placeholder="搜索急救知识，如"烫伤""中风""胸外按压"..." id="knowledgeSearch">
+                            <button class="search-btn" id="searchBtn">搜索</button>
+                            <div class="search-suggestions">
+                                <span class="suggestion-tag">海姆立克急救法</span>
+                                <span class="suggestion-tag">心肺复苏</span>
+                                <span class="suggestion-tag">烫伤处理</span>
+                                <span class="suggestion-tag">中暑急救</span>
+                                <span class="suggestion-tag">AED使用</span>
+                            </div>
+                        </div>
+                        
+                        <!-- 智能推荐区域 -->
+                        <div class="recommendations-section">
+                            <h3 class="recommendations-title">🔥 本周热门 & 季节推荐</h3>
+                            <div class="recommendations-grid">
+                                <div class="recommendation-card" data-id="1">
+                                    <div class="recommendation-cover">
+                                        <div style="font-size: 48px;">🏆</div>
+                                        <span class="recommendation-badge">热门</span>
+                                    </div>
+                                    <div class="recommendation-content">
+                                        <h4>海姆立克急救法 - 成人篇</h4>
+                                        <p>本周浏览量突破10万次，收藏量第一</p>
+                                    </div>
+                                </div>
+                                <div class="recommendation-card" data-id="2">
+                                    <div class="recommendation-cover">
+                                        <div style="font-size: 48px;">☀️</div>
+                                        <span class="recommendation-badge seasonal">夏季必备</span>
+                                    </div>
+                                    <div class="recommendation-content">
+                                        <h4>中暑急救指南</h4>
+                                        <p>高温天气必备知识，学会识别先兆中暑</p>
+                                    </div>
+                                </div>
+                                <div class="recommendation-card" data-id="3">
+                                    <div class="recommendation-cover">
+                                        <div style="font-size: 48px;">❤️</div>
+                                        <span class="recommendation-badge">热门</span>
+                                    </div>
+                                    <div class="recommendation-content">
+                                        <h4>心肺复苏操作指南</h4>
+                                        <p>黄金4分钟，学会关键时刻能救命</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 知识卡片网格 -->
+                        <div class="services-grid knowledge-grid" id="knowledgeGrid">
+                            <div class="knowledge-card" data-id="1">
+                                <div class="knowledge-card-cover">
+                                    <div style="font-size: 48px; color: #61BFAD;">❤️</div>
+                                    <span class="knowledge-card-type video">视频</span>
+                                    <button class="knowledge-card-favorite" data-id="1">♡</button>
+                                </div>
+                                <div class="knowledge-card-content">
+                                    <h3>心肺复苏操作指南</h3>
+                                    <p>详细讲解胸外按压与人工呼吸的正确方法</p>
+                                    <div class="knowledge-card-tags">
+                                        <span class="tag">视频</span>
+                                        <span class="tag test">含测试</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="knowledge-card" data-id="2">
+                                <div class="knowledge-card-cover">
+                                    <div style="font-size: 48px; color: #61BFAD;">🏥</div>
+                                    <span class="knowledge-card-type">图文</span>
+                                    <button class="knowledge-card-favorite" data-id="2">♡</button>
+                                </div>
+                                <div class="knowledge-card-content">
+                                    <h3>AED 自动体外除颤器使用</h3>
+                                    <p>图文并茂讲解AED操作步骤及注意事项</p>
+                                    <div class="knowledge-card-tags">
+                                        <span class="tag">图文</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="knowledge-card" data-id="3">
+                                <div class="knowledge-card-cover">
+                                    <div style="font-size: 48px; color: #61BFAD;">👶</div>
+                                    <span class="knowledge-card-type video">视频</span>
+                                    <button class="knowledge-card-favorite" data-id="3">♡</button>
+                                </div>
+                                <div class="knowledge-card-content">
+                                    <h3>海姆立克急救法 - 婴儿篇</h3>
+                                    <p>专门针对1岁以下婴儿的急救方法演示</p>
+                                    <div class="knowledge-card-tags">
+                                        <span class="tag">视频</span>
+                                        <span class="tag test">含测试</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="knowledge-card" data-id="4">
+                                <div class="knowledge-card-cover">
+                                    <div style="font-size: 48px; color: #61BFAD;">🔥</div>
+                                    <span class="knowledge-card-type">图文</span>
+                                    <button class="knowledge-card-favorite" data-id="4">♡</button>
+                                </div>
+                                <div class="knowledge-card-content">
+                                    <h3>烧烫伤急救处理</h3>
+                                    <p>冲、脱、泡、盖、送五步法详解</p>
+                                    <div class="knowledge-card-tags">
+                                        <span class="tag">图文</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="knowledge-card" data-id="5">
+                                <div class="knowledge-card-cover">
+                                    <div style="font-size: 48px; color: #61BFAD;">🧠</div>
+                                    <span class="knowledge-card-type">图文</span>
+                                    <button class="knowledge-card-favorite" data-id="5">♡</button>
+                                </div>
+                                <div class="knowledge-card-content">
+                                    <h3>脑卒中识别 - FAST原则</h3>
+                                    <p>快速识别中风症状，争取黄金救治时间</p>
+                                    <div class="knowledge-card-tags">
+                                        <span class="tag">图文</span>
+                                        <span class="tag test">含测试</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="knowledge-card" data-id="6">
+                                <div class="knowledge-card-cover">
+                                    <div style="font-size: 48px; color: #61BFAD;">🏔️</div>
+                                    <span class="knowledge-card-type video">视频</span>
+                                    <button class="knowledge-card-favorite" data-id="6">♡</button>
+                                </div>
+                                <div class="knowledge-card-content">
+                                    <h3>中暑急救指南</h3>
+                                    <p>高温天气下如何预防和急救中暑</p>
+                                    <div class="knowledge-card-tags">
+                                        <span class="tag">视频</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 详情弹窗 -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">心肺复苏操作指南</h2>
+                <button class="modal-close" id="modalClose">×</button>
+            </div>
+            <div class="detail-content" id="modalContent">
+                <div class="video-container">
+                    <span>视频播放区域</span>
+                </div>
+                
+                <h3>操作步骤</h3>
+                <div class="detail-step">
+                    <strong>第一步：判断意识</strong><br>
+                    轻拍双肩，大声呼唤，判断是否有反应
+                </div>
+                <div class="detail-step">
+                    <strong>第二步：呼叫求助</strong><br>
+                    指定人拨打120，取AED，明确告知位置
+                </div>
+                <div class="detail-step">
+                    <strong>第三步：胸外按压</strong><br>
+                    位置：两乳头连线中点<br>
+                    深度：5-6厘米<br>
+                    频率：100-120次/分
+                </div>
+                <div class="detail-step">
+                    <strong>第四步：使用AED</strong><br>
+                    听指令操作，贴电极片，电击前确保无人接触
+                </div>
+                
+                <h3>关键数据</h3>
+                <p>按压深度：<strong style="color: #61BFAD;">5-6厘米</strong></p>
+                <p>按压频率：<strong style="color: #61BFAD;">100-120次/分</strong></p>
+                <p>按压与呼吸比例：<strong style="color: #61BFAD;">30:2</strong></p>
+                
+                <div class="test-section">
+                    <h3>📝 互动测试</h3>
+                    <div class="test-question">
+                        <h4>1. 胸外按压的深度应该是多少厘米？</h4>
+                        <div class="test-options">
+                            <div class="test-option" data-correct="false">3-4厘米</div>
+                            <div class="test-option" data-correct="true">5-6厘米</div>
+                            <div class="test-option" data-correct="false">7-8厘米</div>
+                        </div>
+                    </div>
+                    <div class="test-question">
+                        <h4>2. 成人心肺复苏按压与呼吸的比例是？</h4>
+                        <div class="test-options">
+                            <div class="test-option" data-correct="false">15:2</div>
+                            <div class="test-option" data-correct="true">30:2</div>
+                            <div class="test-option" data-correct="false">20:2</div>
+                        </div>
+                    </div>
+                    <button class="service-btn" id="submitTest">提交答案</button>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <h3>相关推荐</h3>
+                    <div style="display: flex; gap: 15px;">
+                        <div class="knowledge-card" style="flex: 1;" onclick="alert('打开相关知识')">
+                            <div class="knowledge-card-cover" style="height: 100px;">
+                                <div style="font-size: 32px;">🏥</div>
+                            </div>
+                            <div class="knowledge-card-content">
+                                <h3>AED使用指南</h3>
+                            </div>
+                        </div>
+                        <div class="knowledge-card" style="flex: 1;" onclick="alert('打开相关知识')">
+                            <div class="knowledge-card-cover" style="height: 100px;">
+                                <div style="font-size: 32px;">👶</div>
+                            </div>
+                            <div class="knowledge-card-content">
+                                <h3>海姆立克急救法</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="service-btn" id="cacheBtn">💾 缓存到本地</button>
+                <button class="service-btn" id="shareBtn">📤 分享</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 徽章弹窗 -->
+    <div class="modal-overlay" id="badgeModal">
+        <div class="modal-content badge-modal">
+            <div class="badge-icon">🏆</div>
+            <h2>恭喜获得徽章！</h2>
+            <p>您已答对80%以上的题目，获得"社区急救达人"徽章</p>
+            <button class="badge-btn" id="viewBadgeBtn">查看我的徽章</button>
+        </div>
+    </div>
+
+    <!-- 底部版权区 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>版权信息：© 2026 碧湖新城·社区紧急医疗服务平台</p>
+                    <p>ICP备案号：京ICP备12345678号</p>
+                    <p>联系电话：400-123-4567</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">隐私政策</a>
+                    <a href="#">常见问题</a>
+                    <a href="#">联系我们</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 全局悬浮按钮 -->
+    <div class="floating-buttons">
+        <button class="main-button">
+            <span>紧急求助</span>
+        </button>
+        <div class="button-menu">
+            <button class="menu-button emergency">一键呼救</button>
+            <button class="menu-button report">快速上报</button>
+            <button class="menu-button navigate">附近急救站导航</button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // 分类切换
+        const categoryLinks = document.querySelectorAll('.category-link');
+        categoryLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                categoryLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                const parent = this.parentElement;
+                if (parent.querySelector('.sub-category')) {
+                    parent.classList.toggle('open');
+                }
+            });
+        });
+        
+        // 移动端分类切换
+        const categoryToggle = document.querySelector('.category-toggle');
+        const categorySidebar = document.getElementById('categorySidebar');
+        if (categoryToggle) {
+            categoryToggle.addEventListener('click', function() {
+                categorySidebar.classList.toggle('open');
+            });
+        }
+        
+        // 搜索功能
+        const knowledgeSearch = document.getElementById('knowledgeSearch');
+        const searchBtn = document.getElementById('searchBtn');
+        
+        searchBtn.addEventListener('click', function() {
+            const keyword = knowledgeSearch.value;
+            if (keyword) {
+                alert(`搜索关键词：${keyword}`);
+            }
+        });
+        
+        knowledgeSearch.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchBtn.click();
+            }
+        });
+        
+        // 热门搜索标签
+        document.querySelectorAll('.suggestion-tag').forEach(tag => {
+            tag.addEventListener('click', function() {
+                knowledgeSearch.value = this.textContent;
+                searchBtn.click();
+            });
+        });
+        
+        // 收藏功能
+        document.querySelectorAll('.knowledge-card-favorite').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const id = this.dataset.id;
+                if (this.classList.contains('active')) {
+                    this.classList.remove('active');
+                    this.textContent = '♡';
+                    alert('已取消收藏');
+                } else {
+                    this.classList.add('active');
+                    this.textContent = '♥';
+                    alert('已添加到收藏');
+                }
+            });
+        });
+        
+        // 知识卡片点击
+        document.querySelectorAll('.knowledge-card, .recommendation-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const modal = document.getElementById('detailModal');
+                modal.classList.add('show');
+            });
+        });
+        
+        // 关闭弹窗
+        document.getElementById('modalClose').addEventListener('click', function() {
+            document.getElementById('detailModal').classList.remove('show');
+        });
+        
+        document.getElementById('detailModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('show');
+            }
+        });
+        
+        // 测试题选择
+        document.querySelectorAll('.test-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const parent = this.closest('.test-options');
+                parent.querySelectorAll('.test-option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+        
+        // 提交测试
+        document.getElementById('submitTest').addEventListener('click', function() {
+            const selected = document.querySelectorAll('.test-option.selected');
+            if (selected.length < 2) {
+                alert('请回答所有问题');
+                return;
+            }
+            
+            let correct = 0;
+            selected.forEach(option => {
+                if (option.dataset.correct === 'true') {
+                    correct++;
+                }
+            });
+            
+            const score = (correct / 2) * 100;
+            
+            if (score >= 80) {
+                document.getElementById('detailModal').classList.remove('show');
+                document.getElementById('badgeModal').classList.add('show');
+            } else {
+                alert(`您答对了${correct}题，得分${score}%，需要达到80%才能获得徽章，继续加油！`);
+            }
+        });
+        
+        // 查看徽章按钮
+        document.getElementById('viewBadgeBtn').addEventListener('click', function() {
+            document.getElementById('badgeModal').classList.remove('show');
+            window.location.href = 'personal.html';
+        });
+        
+        // 关闭徽章弹窗
+        document.getElementById('badgeModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('show');
+            }
+        });
+        
+        // 缓存按钮
+        document.getElementById('cacheBtn').addEventListener('click', function() {
+            alert('正在缓存到本地，请稍候...');
+            setTimeout(() => {
+                alert('缓存成功！可在无网络时查看');
+            }, 1500);
+        });
+        
+        // 分享按钮
+        document.getElementById('shareBtn').addEventListener('click', function() {
+            alert('正在生成分享链接...');
+        });
+    </script>
+</body>
+</html>

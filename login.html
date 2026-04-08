@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录注册 | 碧湖新城·社区紧急医疗服务平台</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f5f5f5;
+            padding: 20px 0;
+        }
+
+        .login-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            color: #64748b;
+        }
+
+        .identity-selection {
+            margin-bottom: 30px;
+        }
+
+        .identity-selection h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .identity-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .identity-btn {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            background-color: #ffffff;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .identity-btn:hover {
+            border-color: #61BFAD;
+            color: #61BFAD;
+        }
+
+        .identity-btn.active {
+            border-color: #61BFAD;
+            background-color: #61BFAD;
+            color: #ffffff;
+        }
+
+        .login-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .login-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            color: #64748b;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .login-tab.active {
+            color: #61BFAD;
+            border-bottom-color: #61BFAD;
+        }
+
+        .login-tab:hover {
+            color: #61BFAD;
+        }
+
+        .form-panel {
+            display: none;
+        }
+
+        .form-panel.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .form-group label .required {
+            color: #ef4444;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #61BFAD;
+        }
+
+        .form-group input.error,
+        .form-group select.error {
+            border-color: #ef4444;
+        }
+
+        .form-group .error-text {
+            color: #ef4444;
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-group .error-text.show {
+            display: block;
+        }
+
+        .password-input-wrapper {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #9ca3af;
+        }
+
+        .password-strength {
+            display: flex;
+            gap: 5px;
+            margin-top: 8px;
+        }
+
+        .strength-bar {
+            flex: 1;
+            height: 4px;
+            background-color: #e2e8f0;
+            border-radius: 2px;
+        }
+
+        .strength-bar.active {
+            background-color: #10b981;
+        }
+
+        .strength-bar.warning {
+            background-color: #f59e0b;
+        }
+
+        .strength-bar.danger {
+            background-color: #ef4444;
+        }
+
+        .verification-code {
+            display: flex;
+            gap: 10px;
+        }
+
+        .verification-code input {
+            flex: 1;
+        }
+
+        .verification-code button {
+            padding: 0 20px;
+            background-color: #f8fafc;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .verification-code button:hover {
+            background-color: #61BFAD;
+            color: #ffffff;
+            border-color: #61BFAD;
+        }
+
+        .verification-code button:disabled {
+            background-color: #e2e8f0;
+            color: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #61BFAD;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background-color: #4da89a;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #ef4444;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .register-btn:hover {
+            background-color: #dc2626;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .register-link a {
+            color: #61BFAD;
+            text-decoration: none;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .guest-mode {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .guest-btn {
+            padding: 10px 20px;
+            background-color: #f8fafc;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .guest-btn:hover {
+            border-color: #61BFAD;
+            color: #61BFAD;
+        }
+
+        .back-to-login {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .back-to-login a {
+            color: #61BFAD;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-to-login a:hover {
+            text-decoration: underline;
+        }
+
+        .form-hint {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-top: 5px;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-message .icon {
+            font-size: 60px;
+            color: #10b981;
+            margin-bottom: 20px;
+        }
+
+        .success-message h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .success-message p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .success-message .login-link {
+            color: #61BFAD;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 500px) {
+            .login-card {
+                padding: 30px 20px;
+            }
+
+            .identity-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="top-nav">
+        <div class="container">
+            <div class="logo">
+                <span>碧湖新城·社区紧急医疗服务平台</span>
+            </div>
+            <div class="top-nav-right">
+                <a href="#">简体</a>
+                <span>|</span>
+                <a href="#">繁体</a>
+                <span>|</span>
+                <a href="#">English</a>
+                <span>|</span>
+                <a href="#">网站地图</a>
+                <span>|</span>
+                <a href="#">无障碍阅读</a>
+                <span>|</span>
+                <a href="#">进入老年模式</a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="secondary-nav">
+        <div class="container">
+            <div class="location">
+                <span>碧湖新城·南区</span>
+                <button class="location-btn">切换</button>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="emergency.html">紧急急救</a>
+                <a href="medical.html">医疗服务</a>
+                <a href="knowledge.html">急救知识</a>
+                <a href="report.html">紧急上报</a>
+                <a href="personal.html">个人中心</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="login-container">
+        <div class="login-card">
+            <div id="loginSection">
+                <div class="login-header">
+                    <h1>登录/注册</h1>
+                    <p>选择您的身份，开始使用社区医疗服务</p>
+                </div>
+
+                <div class="identity-selection">
+                    <h3>选择身份</h3>
+                    <div class="identity-buttons">
+                        <button class="identity-btn active" data-identity="resident">居民</button>
+                        <button class="identity-btn" data-identity="volunteer">志愿者</button>
+                        <button class="identity-btn" data-identity="property">物业</button>
+                    </div>
+                </div>
+
+                <div class="login-tabs">
+                    <div class="login-tab active" data-tab="phone-login">手机号登录</div>
+                    <div class="login-tab" data-tab="password-login">密码登录</div>
+                </div>
+
+                <div class="form-panel active" id="phone-login">
+                    <div class="login-form">
+                        <div class="form-group">
+                            <label for="phone">手机号</label>
+                            <input type="tel" id="phone" placeholder="请输入手机号" maxlength="11">
+                            <p class="error-text" id="phoneError">请输入正确的手机号（11位数字）</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="code">验证码</label>
+                            <div class="verification-code">
+                                <input type="text" id="code" placeholder="请输入验证码" maxlength="6">
+                                <button id="get-code">获取验证码</button>
+                            </div>
+                            <p class="error-text" id="codeError">请输入6位验证码</p>
+                        </div>
+                        <button class="login-btn" id="phoneLoginBtn">登录</button>
+                    </div>
+                </div>
+
+                <div class="form-panel" id="password-login">
+                    <div class="login-form">
+                        <div class="form-group">
+                            <label for="password-phone">手机号</label>
+                            <input type="tel" id="password-phone" placeholder="请输入手机号" maxlength="11">
+                            <p class="error-text" id="passwordPhoneError">请输入正确的手机号</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">密码</label>
+                            <div class="password-input-wrapper">
+                                <input type="password" id="password" placeholder="请输入密码" style="padding-right: 40px;">
+                                <span class="password-toggle" data-target="password">👁️</span>
+                            </div>
+                            <p class="error-text" id="passwordError">请输入密码</p>
+                        </div>
+                        <button class="login-btn" id="passwordLoginBtn">登录</button>
+                    </div>
+                </div>
+
+                <div class="register-link">
+                    <p>还没有账号？<a href="#" id="showRegister">立即注册</a></p>
+                </div>
+
+                <div class="guest-mode">
+                    <button class="guest-btn" id="guestBtn">游客模式</button>
+                    <p style="margin-top: 10px; font-size: 14px; color: #9ca3af;">跳过登录浏览部分内容，但紧急上报需登录</p>
+                </div>
+            </div>
+
+            <div id="registerSection" class="form-panel">
+                <div class="login-header">
+                    <h1>注册账号</h1>
+                    <p>创建您的社区医疗服务账号</p>
+                </div>
+
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="reg-name">姓名 <span class="required">*</span></label>
+                        <input type="text" id="reg-name" placeholder="请输入真实姓名" required>
+                        <p class="error-text" id="nameError">请输入姓名（2-20个字符）</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-phone">手机号 <span class="required">*</span></label>
+                        <input type="tel" id="reg-phone" placeholder="请输入手机号" maxlength="11" required>
+                        <p class="error-text" id="regPhoneError">请输入正确的11位手机号</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-building">楼栋 <span class="required">*</span></label>
+                        <select id="reg-building" required>
+                            <option value="">请选择楼栋</option>
+                            <option value="1">1幢</option>
+                            <option value="2">2幢</option>
+                            <option value="3">3幢</option>
+                            <option value="4">4幢</option>
+                            <option value="5">5幢</option>
+                            <option value="6">6幢</option>
+                            <option value="7">7幢</option>
+                            <option value="8">8幢</option>
+                            <option value="9">9幢</option>
+                            <option value="10">10幢</option>
+                            <option value="11">11幢</option>
+                            <option value="12">12幢</option>
+                        </select>
+                        <p class="error-text" id="buildingError">请选择楼栋</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-room">房号 <span class="required">*</span></label>
+                        <input type="text" id="reg-room" placeholder="如：201室" required>
+                        <p class="error-text" id="roomError">请输入房号（如：201室）</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-password">密码 <span class="required">*</span></label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="reg-password" placeholder="请输入密码（至少8位，包含数字和字母）" style="padding-right: 40px;" required>
+                            <span class="password-toggle" data-target="reg-password">👁️</span>
+                        </div>
+                        <div class="password-strength" id="passwordStrength">
+                            <div class="strength-bar" id="strength1"></div>
+                            <div class="strength-bar" id="strength2"></div>
+                            <div class="strength-bar" id="strength3"></div>
+                        </div>
+                        <p class="form-hint">密码长度至少8位，且包含数字和字母</p>
+                        <p class="error-text" id="regPasswordError">密码至少8位，且包含数字和字母</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-confirm-password">确认密码 <span class="required">*</span></label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="reg-confirm-password" placeholder="请再次输入密码" style="padding-right: 40px;" required>
+                            <span class="password-toggle" data-target="reg-confirm-password">👁️</span>
+                        </div>
+                        <p class="error-text" id="confirmPasswordError">两次输入的密码不一致</p>
+                    </div>
+
+                    <button type="submit" class="register-btn">注册</button>
+                </form>
+
+                <div class="back-to-login">
+                    <a href="#" id="backToLogin">返回登录</a>
+                </div>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                <div class="icon">✓</div>
+                <h3>注册成功！</h3>
+                <p>您的账号已创建成功，现在可以登录使用平台服务了。</p>
+                <a href="#" class="login-link" id="goToLogin">返回登录</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>版权信息：© 2026 碧湖新城·社区紧急医疗服务平台</p>
+                    <p>ICP备案号：京ICP备12345678号</p>
+                    <p>联系电话：400-123-4567</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">隐私政策</a>
+                    <a href="#">常见问题</a>
+                    <a href="#">联系我们</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let selectedIdentity = 'resident';
+        let countdownTimer = null;
+
+        const identityBtns = document.querySelectorAll('.identity-btn');
+        identityBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                identityBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                selectedIdentity = this.dataset.identity;
+            });
+        });
+
+        const loginTabs = document.querySelectorAll('.login-tab');
+        const formPanels = document.querySelectorAll('.form-panel');
+
+        loginTabs.forEach((tab, index) => {
+            tab.addEventListener('click', function() {
+                loginTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+
+                const panelId = this.dataset.tab;
+                formPanels.forEach(panel => panel.classList.remove('active'));
+                document.getElementById(panelId).classList.add('active');
+            });
+        });
+
+        document.getElementById('showRegister').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('registerSection').classList.add('active');
+        });
+
+        document.getElementById('backToLogin').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('registerSection').classList.remove('active');
+            document.getElementById('loginSection').style.display = 'block';
+        });
+
+        document.getElementById('goToLogin').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('successMessage').classList.remove('show');
+            document.getElementById('loginSection').style.display = 'block';
+        });
+
+        const phoneInput = document.getElementById('phone');
+        const phoneError = document.getElementById('phoneError');
+        phoneInput.addEventListener('blur', function() {
+            const value = this.value.trim();
+            const phoneRegex = /^1[3-9]\d{9}$/;
+            if (value && !phoneRegex.test(value)) {
+                this.classList.add('error');
+                phoneError.classList.add('show');
+            } else {
+                this.classList.remove('error');
+                phoneError.classList.remove('show');
+            }
+        });
+        phoneInput.addEventListener('input', function() {
+            this.value = this.value.replace(/\D/g, '');
+            if (this.classList.contains('error') && this.value.length === 11) {
+                const phoneRegex = /^1[3-9]\d{9}$/;
+                if (phoneRegex.test(this.value)) {
+                    this.classList.remove('error');
+                    phoneError.classList.remove('show');
+                }
+            }
+        });
+
+        const getCodeBtn = document.getElementById('get-code');
+        getCodeBtn.addEventListener('click', function() {
+            const phone = document.getElementById('phone').value;
+            const phoneRegex = /^1[3-9]\d{9}$/;
+
+            if (!phone) {
+                phoneInput.classList.add('error');
+                phoneError.classList.add('show');
+                phoneInput.focus();
+                return;
+            }
+
+            if (!phoneRegex.test(phone)) {
+                phoneInput.classList.add('error');
+                phoneError.classList.add('show');
+                phoneInput.focus();
+                return;
+            }
+
+            let countdown = 60;
+            getCodeBtn.disabled = true;
+            getCodeBtn.textContent = `${countdown}秒后重新获取`;
+
+            if (countdownTimer) clearInterval(countdownTimer);
+            countdownTimer = setInterval(() => {
+                countdown--;
+                getCodeBtn.textContent = `${countdown}秒后重新获取`;
+                if (countdown <= 0) {
+                    clearInterval(countdownTimer);
+                    getCodeBtn.disabled = false;
+                    getCodeBtn.textContent = '获取验证码';
+                }
+            }, 1000);
+
+            alert(`验证码已发送至 ${phone}`);
+        });
+
+        document.getElementById('phoneLoginBtn').addEventListener('click', function() {
+            const phone = document.getElementById('phone').value;
+            const code = document.getElementById('code').value;
+            const phoneRegex = /^1[3-9]\d{9}$/;
+            let hasError = false;
+
+            if (!phone || !phoneRegex.test(phone)) {
+                phoneInput.classList.add('error');
+                phoneError.classList.add('show');
+                hasError = true;
+            }
+
+            if (!code || code.length !== 6) {
+                document.getElementById('code').classList.add('error');
+                document.getElementById('codeError').classList.add('show');
+                hasError = true;
+            }
+
+            if (!hasError) {
+                alert(`以【${selectedIdentity === 'resident' ? '居民' : selectedIdentity === 'volunteer' ? '志愿者' : '物业'}】身份登录成功！`);
+                window.location.href = 'index.html';
+            }
+        });
+
+        document.getElementById('passwordLoginBtn').addEventListener('click', function() {
+            const phone = document.getElementById('password-phone').value;
+            const password = document.getElementById('password').value;
+            const phoneRegex = /^1[3-9]\d{9}$/;
+            let hasError = false;
+
+            if (!phone || !phoneRegex.test(phone)) {
+                document.getElementById('password-phone').classList.add('error');
+                document.getElementById('passwordPhoneError').classList.add('show');
+                hasError = true;
+            }
+
+            if (!password) {
+                document.getElementById('password').classList.add('error');
+                document.getElementById('passwordError').classList.add('show');
+                hasError = true;
+            }
+
+            if (!hasError) {
+                alert(`以【${selectedIdentity === 'resident' ? '居民' : selectedIdentity === 'volunteer' ? '志愿者' : '物业'}】身份登录成功！`);
+                window.location.href = 'index.html';
+            }
+        });
+
+        document.querySelectorAll('.guest-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert('以游客身份进入，部分功能受限');
+                window.location.href = 'index.html';
+            });
+        });
+
+        document.querySelectorAll('.password-toggle').forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                const targetId = this.dataset.target;
+                const input = document.getElementById(targetId);
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    this.textContent = '🔒';
+                } else {
+                    input.type = 'password';
+                    this.textContent = '👁️';
+                }
+            });
+        });
+
+        const regName = document.getElementById('reg-name');
+        const regPhone = document.getElementById('reg-phone');
+        const regBuilding = document.getElementById('reg-building');
+        const regRoom = document.getElementById('reg-room');
+        const regPassword = document.getElementById('reg-password');
+        const regConfirmPassword = document.getElementById('reg-confirm-password');
+
+        function validateName() {
+            const value = regName.value.trim();
+            const nameRegex = /^[\u4e00-\u9fa5a-zA-Z]{2,20}$/;
+            if (!value || !nameRegex.test(value)) {
+                regName.classList.add('error');
+                document.getElementById('nameError').classList.add('show');
+                return false;
+            }
+            regName.classList.remove('error');
+            document.getElementById('nameError').classList.remove('show');
+            return true;
+        }
+
+        function validatePhone() {
+            const value = regPhone.value.trim();
+            const phoneRegex = /^1[3-9]\d{9}$/;
+            if (!value || !phoneRegex.test(value)) {
+                regPhone.classList.add('error');
+                document.getElementById('regPhoneError').classList.add('show');
+                return false;
+            }
+            regPhone.classList.remove('error');
+            document.getElementById('regPhoneError').classList.remove('show');
+            return true;
+        }
+
+        function validateBuilding() {
+            const value = regBuilding.value;
+            if (!value) {
+                regBuilding.classList.add('error');
+                document.getElementById('buildingError').classList.add('show');
+                return false;
+            }
+            regBuilding.classList.remove('error');
+            document.getElementById('buildingError').classList.remove('show');
+            return true;
+        }
+
+        function validateRoom() {
+            const value = regRoom.value.trim();
+            const roomRegex = /^\d{2,4}[室号]?$/;
+            if (!value || !roomRegex.test(value)) {
+                regRoom.classList.add('error');
+                document.getElementById('roomError').classList.add('show');
+                return false;
+            }
+            regRoom.classList.remove('error');
+            document.getElementById('roomError').classList.remove('show');
+            return true;
+        }
+
+        function validatePassword() {
+            const value = regPassword.value;
+            const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
+            if (!value || !passwordRegex.test(value)) {
+                regPassword.classList.add('error');
+                document.getElementById('regPasswordError').classList.add('show');
+                return false;
+            }
+            regPassword.classList.remove('error');
+            document.getElementById('regPasswordError').classList.remove('show');
+            return true;
+        }
+
+        function validateConfirmPassword() {
+            const password = regPassword.value;
+            const confirmPassword = regConfirmPassword.value;
+            if (password !== confirmPassword) {
+                regConfirmPassword.classList.add('error');
+                document.getElementById('confirmPasswordError').classList.add('show');
+                return false;
+            }
+            regConfirmPassword.classList.remove('error');
+            document.getElementById('confirmPasswordError').classList.remove('show');
+            return true;
+        }
+
+        function updatePasswordStrength() {
+            const value = regPassword.value;
+            const strength1 = document.getElementById('strength1');
+            const strength2 = document.getElementById('strength2');
+            const strength3 = document.getElementById('strength3');
+
+            strength1.className = 'strength-bar';
+            strength2.className = 'strength-bar';
+            strength3.className = 'strength-bar';
+
+            if (value.length === 0) return;
+
+            const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
+            const hasLetter = /[A-Za-z]/.test(value);
+            const hasNumber = /\d/.test(value);
+            const hasValidLength = value.length >= 8;
+
+            let strength = 0;
+            if (hasLetter) strength++;
+            if (hasNumber) strength++;
+            if (hasValidLength) strength++;
+
+            if (strength === 1) {
+                strength1.classList.add('danger');
+            } else if (strength === 2) {
+                strength1.classList.add('warning');
+                strength2.classList.add('warning');
+            } else if (strength === 3 && passwordRegex.test(value)) {
+                strength1.classList.add('active');
+                strength2.classList.add('active');
+                strength3.classList.add('active');
+            }
+        }
+
+        regName.addEventListener('blur', validateName);
+        regPhone.addEventListener('blur', validatePhone);
+        regPhone.addEventListener('input', function() {
+            this.value = this.value.replace(/\D/g, '');
+            if (this.classList.contains('error') && this.value.length === 11) {
+                const phoneRegex = /^1[3-9]\d{9}$/;
+                if (phoneRegex.test(this.value)) {
+                    this.classList.remove('error');
+                    document.getElementById('regPhoneError').classList.remove('show');
+                }
+            }
+        });
+        regBuilding.addEventListener('change', validateBuilding);
+        regRoom.addEventListener('blur', validateRoom);
+        regPassword.addEventListener('input', function() {
+            validatePassword();
+            updatePasswordStrength();
+        });
+        regConfirmPassword.addEventListener('blur', validateConfirmPassword);
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const isNameValid = validateName();
+            const isPhoneValid = validatePhone();
+            const isBuildingValid = validateBuilding();
+            const isRoomValid = validateRoom();
+            const isPasswordValid = validatePassword();
+            const isConfirmValid = validateConfirmPassword();
+
+            if (!isNameValid) {
+                regName.focus();
+                return;
+            }
+            if (!isPhoneValid) {
+                regPhone.focus();
+                return;
+            }
+            if (!isBuildingValid) {
+                regBuilding.focus();
+                return;
+            }
+            if (!isRoomValid) {
+                regRoom.focus();
+                return;
+            }
+            if (!isPasswordValid) {
+                regPassword.focus();
+                return;
+            }
+            if (!isConfirmValid) {
+                regConfirmPassword.focus();
+                return;
+            }
+
+            document.getElementById('registerSection').classList.remove('active');
+            document.getElementById('successMessage').classList.add('show');
+        });
+    </script>
+</body>
+</html>

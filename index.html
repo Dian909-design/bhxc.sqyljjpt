@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>碧湖新城·社区紧急医疗服务平台</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://api.map.baidu.com/api?v=3.0&ak=E4805d16520de693a3fe707cdc962045" type="text/javascript"></script>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="top-nav">
+        <div class="container">
+            <div class="logo">
+                <span>碧湖新城·社区紧急医疗服务平台</span>
+            </div>
+            <div class="top-nav-right">
+                <a href="#">简体</a>
+                <span>|</span>
+                <a href="#">繁体</a>
+                <span>|</span>
+                <a href="#">English</a>
+                <span>|</span>
+                <a href="#">网站地图</a>
+                <span>|</span>
+                <a href="#">无障碍阅读</a>
+                <span>|</span>
+                <a href="#">进入老年模式</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 二级导航栏 -->
+    <nav class="secondary-nav">
+        <div class="container">
+            <div class="location">
+                <span class="location-current" id="navLocation">碧湖新城·南区</span>
+                <div class="location-dropdown" id="locationDropdown">
+                    <div class="location-section-title">选择所在区域</div>
+                    <div class="location-grid">
+                        <div class="location-grid-item" data-location="南区" data-full="碧湖新城·南区">
+                            <span class="direction-icon">⬇️</span>
+                            <span class="direction-name">南区</span>
+                        </div>
+                        <div class="location-grid-item" data-location="北区" data-full="碧湖新城·北区">
+                            <span class="direction-icon">⬆️</span>
+                            <span class="direction-name">北区</span>
+                        </div>
+                        <div class="location-grid-item" data-location="东区" data-full="碧湖新城·东区">
+                            <span class="direction-icon">➡️</span>
+                            <span class="direction-name">东区</span>
+                        </div>
+                        <div class="location-grid-item" data-location="西区" data-full="碧湖新城·西区">
+                            <span class="direction-icon">⬅️</span>
+                            <span class="direction-name">西区</span>
+                        </div>
+                        <div class="location-grid-item" data-location="东南区" data-full="碧湖新城·东南区">
+                            <span class="direction-icon">↘️</span>
+                            <span class="direction-name">东南区</span>
+                        </div>
+                        <div class="location-grid-item" data-location="东北区" data-full="碧湖新城·东北区">
+                            <span class="direction-icon">↗️</span>
+                            <span class="direction-name">东北区</span>
+                        </div>
+                        <div class="location-grid-item" data-location="西南区" data-full="碧湖新城·西南区">
+                            <span class="direction-icon">↙️</span>
+                            <span class="direction-name">西南区</span>
+                        </div>
+                        <div class="location-grid-item" data-location="西北区" data-full="碧湖新城·西北区">
+                            <span class="direction-icon">↖️</span>
+                            <span class="direction-name">西北区</span>
+                        </div>
+                    </div>
+                    <div class="location-section-title">关键地点</div>
+                    <div class="location-landmarks">
+                        <div class="location-landmark-item" data-location="南门" data-full="碧湖新城·南门">
+                            <span class="landmark-icon">🚪</span>
+                            <span>南门</span>
+                        </div>
+                        <div class="location-landmark-item" data-location="北门" data-full="碧湖新城·北门">
+                            <span class="landmark-icon">🚪</span>
+                            <span>北门</span>
+                        </div>
+                        <div class="location-landmark-item" data-location="东门" data-full="碧湖新城·东门">
+                            <span class="landmark-icon">🚪</span>
+                            <span>东门</span>
+                        </div>
+                        <div class="location-landmark-item" data-location="西门" data-full="碧湖新城·西门">
+                            <span class="landmark-icon">🚪</span>
+                            <span>西门</span>
+                        </div>
+                        <div class="location-landmark-item" data-location="会所" data-full="碧湖新城·会所">
+                            <span class="landmark-icon">🏢</span>
+                            <span>会所</span>
+                        </div>
+                        <div class="location-landmark-item" data-location="中心广场" data-full="碧湖新城·中心广场">
+                            <span class="landmark-icon">🏙️</span>
+                            <span>中心广场</span>
+                        </div>
+                    </div>
+                    <div class="location-section-title">自定义位置</div>
+                    <div class="location-custom-input" id="customLocationWrapper">
+                        <input type="text" id="customLocationInput" placeholder="输入楼栋/单元/房号，如：12幢 301室" maxlength="50">
+                        <button class="location-confirm-btn" id="confirmCustomLocation">确认</button>
+                    </div>
+                    <div class="location-error" id="locationError" style="display: none;"></div>
+                </div>
+                <button class="location-btn" id="locationSwitchBtn">📍 切换</button>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="active">首页</a>
+                <a href="emergency.html">紧急急救</a>
+                <a href="medical.html">医疗服务</a>
+                <a href="knowledge.html">急救知识</a>
+                <a href="report.html">紧急上报</a>
+                <a href="personal.html">个人中心</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 顶部状态栏 -->
+    <div class="status-bar">
+        <div class="container">
+            <div class="status-left">
+                <div class="weather">
+                    <span>今日天气：晴 25°C</span>
+                    <span>空气质量：优</span>
+                </div>
+            </div>
+            <div class="status-right">
+                <a href="login.html" class="login">登录</a>
+                <span>|</span>
+                <a href="login.html" class="register">注册</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全局搜索栏 -->
+    <div class="search-bar">
+        <div class="container">
+            <input type="text" placeholder="搜索急救站、急救知识、医疗服务..." class="search-input">
+            <button class="search-btn">搜索</button>
+        </div>
+    </div>
+
+    <!-- 主要内容 -->
+    <main class="main-content">
+        <!-- 核心紧急响应区 -->
+        <section class="emergency-response">
+            <div class="container">
+                <div class="emergency-card">
+                    <h2>紧急响应</h2>
+                    <button class="emergency-call-button" id="emergencyCallBtn">一键呼叫急救</button>
+                    <p>点击后将自动拨打120并发送位置信息</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 常用服务入口 -->
+        <section class="common-services">
+            <div class="container">
+                <h2>常用服务</h2>
+                <div class="services-grid">
+                    <div class="service-card" onclick="window.location.href='medical.html'">
+                        <h3>查找附近急救站</h3>
+                        <p>基于地图定位，快速找到附近的急救站</p>
+                        <button class="service-btn" onclick="event.stopPropagation(); window.location.href='medical.html'">立即查找</button>
+                    </div>
+                    <div class="service-card" onclick="window.location.href='knowledge.html'">
+                        <h3>学习急救知识</h3>
+                        <p>掌握基本急救技能，关键时刻挽救生命</p>
+                        <button class="service-btn" onclick="event.stopPropagation(); window.location.href='knowledge.html'">开始学习</button>
+                    </div>
+                    <div class="service-card" onclick="window.location.href='medical.html'">
+                        <h3>联系家庭医生</h3>
+                        <p>便捷联系您的家庭医生，获取专业医疗建议</p>
+                        <button class="service-btn" onclick="event.stopPropagation(); window.location.href='medical.html'">立即联系</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 地图速览模块 -->
+        <section class="map-preview">
+            <div class="container">
+                <h2>附近医疗资源</h2>
+                <div id="map" class="map"></div>
+                <div class="map-legend">
+                    <div class="legend-item">
+                        <span class="legend-icon aed"></span>
+                        <span>AED设备</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-icon emergency"></span>
+                        <span>急救站</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-icon pharmacy"></span>
+                        <span>药店</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 社区公告 -->
+        <section class="community-announcements">
+            <div class="container">
+                <h2>社区公告</h2>
+                <div class="announcement-scroll">
+                    <ul>
+                        <li>碧湖新城卫生服务站今日疫苗库存充足</li>
+                        <li>本周六物业开展CPR培训，欢迎参加</li>
+                        <li>社区AED设备已更新，新增3个点位</li>
+                        <li>夏季高温预警，请注意防暑降温</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 急救要闻和附近活动 -->
+        <section class="news-activities">
+            <div class="container">
+                <div class="news-activities-grid">
+                    <div class="news">
+                        <h3>急救要闻</h3>
+                        <ul>
+                            <li>社区AED新增点位通知</li>
+                            <li>物业开展心肺复苏训练</li>
+                            <li><a href="#">查看更多 →</a></li>
+                        </ul>
+                    </div>
+                    <div class="activities">
+                        <h3>附近活动</h3>
+                        <ul>
+                            <li>夏季中暑急救培训报名</li>
+                            <li>老年常见急症预防讲座</li>
+                            <li><a href="#">查看更多 →</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 常见问题 -->
+        <section class="faq-section">
+            <div class="container">
+                <div class="faq-header">
+                    <h2>常见问题</h2>
+                    <button class="edit-faq-btn" id="editFaqBtn">
+                        <span>✏️</span> 编辑内容
+                    </button>
+                </div>
+                <div class="faq-items" id="faqItems">
+                    <div class="faq-item" data-faq-id="1">
+                        <h4>如何使用一键呼救功能？</h4>
+                        <p>点击红色的"一键呼叫急救"按钮，系统将自动拨打120并发送您的位置信息。</p>
+                    </div>
+                    <div class="faq-item" data-faq-id="2">
+                        <h4>如何找到附近的AED设备？</h4>
+                        <p>在"查找附近急救站"服务中，地图会显示附近的AED设备位置。</p>
+                    </div>
+                    <div class="faq-item" data-faq-id="3">
+                        <h4>如何上报紧急情况？</h4>
+                        <p>点击顶部导航栏的"紧急上报"链接，填写相关信息并提交。</p>
+                    </div>
+                </div>
+                <button class="contact-btn">联系我们</button>
+            </div>
+        </section>
+        
+        <!-- 可编辑FAQ模态窗口 -->
+        <div class="modal-overlay" id="editFaqModal">
+            <div class="modal-content edit-modal">
+                <div class="modal-header">
+                    <h3>📝 编辑常见问题</h3>
+                    <button class="modal-close" id="editFaqModalClose">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="edit-toolbar">
+                        <div class="toolbar-group">
+                            <button type="button" class="toolbar-btn" data-command="bold" title="加粗 (Ctrl+B)">
+                                <strong>B</strong>
+                            </button>
+                            <button type="button" class="toolbar-btn" data-command="italic" title="斜体 (Ctrl+I)">
+                                <em>I</em>
+                            </button>
+                            <button type="button" class="toolbar-btn" data-command="underline" title="下划线 (Ctrl+U)">
+                                <u>U</u>
+                            </button>
+                        </div>
+                        <div class="toolbar-divider"></div>
+                        <div class="toolbar-group">
+                            <button type="button" class="toolbar-btn" data-command="insertUnorderedList" title="无序列表">
+                                • 列表
+                            </button>
+                            <button type="button" class="toolbar-btn" data-command="insertOrderedList" title="有序列表">
+                                1. 列表
+                            </button>
+                        </div>
+                        <div class="toolbar-divider"></div>
+                        <div class="toolbar-group">
+                            <button type="button" class="toolbar-btn" data-command="formatBlock" data-value="h4" title="标题">
+                                标题
+                            </button>
+                            <button type="button" class="toolbar-btn" data-command="formatBlock" data-value="p" title="段落">
+                                段落
+                            </button>
+                        </div>
+                        <div class="toolbar-divider"></div>
+                        <div class="toolbar-group">
+                            <button type="button" class="toolbar-btn" data-command="removeFormat" title="清除格式">
+                                清除格式
+                            </button>
+                        </div>
+                    </div>
+                    <div class="edit-faq-list" id="editFaqList">
+                        <!-- FAQ项目将通过JavaScript动态渲染 -->
+                    </div>
+                    <button type="button" class="add-faq-btn" id="addFaqBtn">
+                        <span>➕</span> 添加新问题
+                    </button>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="cancel-btn" id="cancelEditBtn">取消</button>
+                    <button type="button" class="confirm-btn" id="saveFaqBtn">保存修改</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 保存成功提示 -->
+        <div class="toast-notification" id="saveSuccessToast">
+            <span class="toast-icon">✓</span>
+            <span class="toast-message">保存成功！</span>
+        </div>
+        
+        <!-- 加载提示 -->
+        <div class="loading-overlay" id="editLoadingOverlay">
+            <div class="loading-spinner"></div>
+            <p>保存中...</p>
+        </div>
+    </main>
+
+    <!-- 底部版权区 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>版权信息：© 2026 碧湖新城·社区紧急医疗服务平台</p>
+                    <p>ICP备案号：京ICP备12345678号</p>
+                    <p>联系电话：400-123-4567</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">隐私政策</a>
+                    <a href="#">常见问题</a>
+                    <a href="#">联系我们</a>
+                    <button class="share-btn" id="shareBtn">
+                        <span>📤</span> 分享
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 全局悬浮按钮 -->
+    <div class="floating-buttons">
+        <button class="main-button">
+            <span>紧急求助</span>
+        </button>
+        <div class="button-menu">
+            <button class="menu-button emergency">一键呼救</button>
+            <button class="menu-button report">快速上报</button>
+            <button class="menu-button navigate">附近急救站导航</button>
+        </div>
+    </div>
+
+    <!-- 一键呼救确认弹窗 -->
+    <div class="modal-overlay" id="emergencyModal">
+        <div class="modal-content emergency-modal">
+            <div class="modal-header">
+                <h3>⚠️ 紧急呼救确认</h3>
+                <button class="modal-close" id="emergencyModalClose">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="emergency-warning">
+                    <span class="warning-icon">🚨</span>
+                    <p>您即将发起紧急呼救</p>
+                </div>
+                <div class="location-info-display" id="locationDisplay">
+                    <p class="location-label">📍 当前定位</p>
+                    <p class="location-value" id="currentLocation">正在获取定位...</p>
+                    <button class="retry-location-btn" id="retryLocationBtn">重新获取定位</button>
+                </div>
+                <div class="emergency-note">
+                    <p>确认后将自动：</p>
+                    <ul>
+                        <li>拨打120急救电话</li>
+                        <li>发送您的位置信息至急救中心</li>
+                        <li>通知社区物业医疗值班室</li>
+                        <li>通知您的紧急联系人</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" id="emergencyCancelBtn">取消</button>
+                <button class="confirm-emergency-btn" id="confirmEmergencyBtn">确认呼救</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 分享弹窗 -->
+    <div class="modal-overlay" id="shareModal">
+        <div class="modal-content share-modal">
+            <div class="modal-header">
+                <h3>📤 分享给好友</h3>
+                <button class="modal-close" id="shareModalClose">×</button>
+            </div>
+            <div class="modal-body">
+                <p class="share-desc">选择以下方式分享碧湖新城社区紧急医疗服务平台</p>
+                <div class="share-platforms">
+                    <div class="share-platform" data-platform="wechat" onclick="shareToWechat()">
+                        <div class="share-icon wechat">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 11c-.83 0-1.5-.67-1.5-1.5S7.67 8 8.5 8s1.5.67 1.5 1.5S9.33 11 8.5 11zm6 0c-.83 0-1.5-.67-1.5-1.5S13.67 8 14.5 8s1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM12 2C6.48 2 2 6.48 2 12c0 2.17.7 4.18 1.88 5.82L2 22l4.18-1.88C7.82 21.3 9.83 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+                        </div>
+                        <span>微信</span>
+                    </div>
+                    <div class="share-platform" data-platform="weibo" onclick="shareToWeibo()">
+                        <div class="share-icon weibo">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.098 20c-4.612 0-8.348-2.727-8.348-6.086 0-1.803 1.065-4.413 3.018-6.652 2.352-2.697 5.078-4.01 6.928-3.354.775.275 1.292.814 1.484 1.56.18.698.11 1.45-.197 2.074-.12.242-.25.48-.39.71-.02.03-.03.06-.04.09-.35.7-.93 1.15-1.6 1.15-.36 0-.77-.13-1.14-.39-.03-.02-.07-.03-.1-.05-2.7-1.3-4.94-1.14-6.24.45-.94 1.14-1.05 2.87-.3 4.57.66 1.49 1.84 2.49 3.3 2.83.58.13 1.19.19 1.81.19.38 0 .77-.02 1.16-.06.66-.06 1.08-.6 1.08-1.26 0-.39-.2-.75-.51-.97-.01-.01-.03-.02-.04-.03-1.28-.69-1.94-1.76-2.04-3.28-.11-1.73.66-3.47 2.06-4.65 1.32-1.11 3.03-1.64 4.76-1.43 1.56.19 2.85 1.11 3.59 2.52.87 1.65.76 3.63-.29 5.27-.7 1.1-1.75 1.95-2.96 2.4-.59.22-1.24.35-1.9.35-.12 0-.24-.01-.35-.02-.38.84-.8 1.59-1.26 2.27-.14.21-.29.42-.44.62-.32.45-.78.72-1.31.72-.68 0-1.22-.42-1.44-1.08-.01-.03-.02-.06-.02-.09-.03-.17-.03-.35 0-.53.01-.03.02-.06.04-.09.43-.91 1.03-1.79 1.78-2.61.08-.09.17-.17.26-.25.13-.12.26-.24.39-.35.04-.03.08-.07.12-.1-.33-.04-.65-.1-.97-.16zM19.5 9c.28 0 .5.22.5.5 0 3.5-4.5 6.5-4.5 6.5s.5-3.5.5-6.5c0-.28.22-.5.5-.5s.5.22.5.5c0 2.76-2.24 5-5 5s-5-2.24-5-5c0-2.97 2.16-5.43 5-5.94-.24-.35-.5-.69-.78-1.01-2.19 1.01-3.72 3.14-3.72 5.45 0 3.87 3.13 7 7 7 1.93 0 3.68-.78 4.95-2.05.26.05.53.05.78 0 .05-.01.1-.02.15-.02.38 0 .69.27.74.65.05.41-.21.78-.6.88z"/></svg>
+                        </div>
+                        <span>微博</span>
+                    </div>
+                    <div class="share-platform" data-platform="qq" onclick="shareToQQ()">
+                        <div class="share-icon qq">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.003 2c-2.265 0-6.53.724-6.53 3.646 0 1.29.63 2.723 1.66 4.289l-1.56 4.82 5.2-2.15c.82.3 1.58.43 2.23.43 2.265 0 6.53-.724 6.53-3.646S14.268 2 12.003 2zm.397 8.5l1.97 2.14-4.17 1.73 2.2-3.87zm-5.4.57l3.43-1.43 2.57 2.8-2.87 2.4-3.13-3.77zm8.403 3.03l-2.47-2.7 1.77-1.47.7 4.17z"/></svg>
+                        </div>
+                        <span>QQ</span>
+                    </div>
+                    <div class="share-platform" data-platform="qzone" onclick="shareToQzone()">
+                        <div class="share-icon qzone">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.003 2c-2.265 0-6.53.724-6.53 3.646 0 1.29.63 2.723 1.66 4.289l-1.56 4.82 5.2-2.15c.82.3 1.58.43 2.23.43 2.265 0 6.53-.724 6.53-3.646S14.268 2 12.003 2zm.397 8.5l1.97 2.14-4.17 1.73 2.2-3.87zm-5.4.57l3.43-1.43 2.57 2.8-2.87 2.4-3.13-3.77zm8.403 3.03l-2.47-2.7 1.77-1.47.7 4.17z"/></svg>
+                        </div>
+                        <span>QQ空间</span>
+                    </div>
+                </div>
+                <div class="share-divider">
+                    <span>或复制链接</span>
+                </div>
+                <div class="share-link-box">
+                    <input type="text" id="shareLinkInput" readonly value="">
+                    <button class="copy-link-btn" id="copyLinkBtn">
+                        <span class="copy-icon">📋</span>
+                        <span class="copy-text">复制</span>
+                    </button>
+                </div>
+                <p class="share-hint">复制链接后可粘贴发送给好友</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 分享成功提示 -->
+    <div class="share-toast" id="shareToast">
+        <span class="toast-icon">✓</span>
+        <span class="toast-message"></span>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
